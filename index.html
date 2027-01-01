@@ -94,7 +94,6 @@ footer a{color:#fff}
 .card img{position:relative;z-index:0}
 .card .body{position:relative;z-index:1;background:var(--card)}
 @media (hover:none){
- .card{transform:none!important}
  .card img,.card .meta{transform:none}
 }
 </style></head><body>
@@ -273,6 +272,28 @@ document.querySelectorAll('[data-sec]').forEach(s=>io.observe(s));
    document.querySelectorAll('.card.tilting').forEach(function(c){c.classList.remove('tilting');c.style.transform='';});
   });
  }
+})();
+</script>
+
+<script>
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+ var ticking=false;
+ function update(){
+  ticking=false;
+  var vh=window.innerHeight;
+  document.querySelectorAll('.card').forEach(function(c){
+   var r=c.getBoundingClientRect();
+   if(r.bottom<0||r.top>vh){c.style.transform='';return;}
+   var p=((r.top+r.height/2)/vh-.5)*2; /* -1 arriba, 1 abajo */
+   c.style.transform='rotateX('+(-p*7)+'deg)';
+  });
+ }
+ window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+ window.addEventListener('resize',update);
+ setInterval(update,1200);
+ update();
 })();
 </script>
 </body></html>
