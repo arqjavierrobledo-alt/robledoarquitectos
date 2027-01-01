@@ -76,6 +76,19 @@ footer a{color:#fff}
 @keyframes raMarkOut{to{opacity:0;transform:scale(.96)}}
 @keyframes raIntroOut{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#ra-intro{display:none!important}}
+
+/* Efectos 3D nivel 1 (31 dic 2026) */
+.grid{perspective:1200px}
+.card{transform-style:preserve-3d;will-change:transform;transition:transform .35s ease,box-shadow .35s ease}
+.card.tilting{transition:transform .08s linear;box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.card img{transform:translateZ(28px)}
+.card .meta{transform:translateZ(18px)}
+.hero{perspective:1000px;overflow:hidden}
+.hero .wrap{transform-style:preserve-3d;will-change:transform}
+.hero h1{transform:translateZ(46px)}
+.hero .manifesto{transform:translateZ(30px)}
+.hero .tagline,.hero .btn{transform:translateZ(20px)}
+@media (prefers-reduced-motion:reduce){.card,.hero .wrap{transition:none}}
 </style></head><body>
 <div id="progress"></div>
 <header><div class="brand"><div class="mono">JR</div><div><b>ROBLEDO ARQUITECTOS</b><small>CIUDAD VICTORIA · TAMAULIPAS</small></div></div>
@@ -223,5 +236,35 @@ document.querySelectorAll('[data-sec]').forEach(s=>io.observe(s));
  o.addEventListener('click',cerrar);o.addEventListener('touchstart',cerrar,{passive:true});
  document.body.appendChild(o);setTimeout(cerrar,2900);setTimeout(cerrar,3600);
 }catch(e){}})();
+</script>
+
+<script>
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(fine){
+  document.addEventListener('pointermove',function(e){
+   var card=e.target.closest?e.target.closest('.card'):null;
+   document.querySelectorAll('.card.tilting').forEach(function(c){if(c!==card){c.classList.remove('tilting');c.style.transform='';}});
+   if(card){
+    var r=card.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.classList.add('tilting');
+    card.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';
+   }
+   var hero=document.querySelector('.hero');
+   if(hero){
+    var hr=hero.getBoundingClientRect();
+    if(e.clientY>=hr.top&&e.clientY<=hr.bottom){
+     var hx=(e.clientX/window.innerWidth-.5), hy=((e.clientY-hr.top)/hr.height-.5);
+     hero.querySelector('.wrap').style.transform='rotateY('+(hx*4)+'deg) rotateX('+(-hy*4)+'deg)';
+    }
+   }
+  },{passive:true});
+  document.addEventListener('pointerleave',function(){
+   document.querySelectorAll('.card.tilting').forEach(function(c){c.classList.remove('tilting');c.style.transform='';});
+  });
+ }
+})();
 </script>
 </body></html>
