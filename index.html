@@ -89,29 +89,37 @@ footer a{color:#fff}
 .hero .manifesto{transform:translateZ(30px)}
 .hero .tagline,.hero .btn{transform:translateZ(20px)}
 @media (prefers-reduced-motion:reduce){.card,.hero .wrap{transition:none}}
+
+/* Corrección móvil 31 dic: la imagen no tapa el título */
+.card img{position:relative;z-index:0}
+.card .body{position:relative;z-index:1;background:var(--card)}
+@media (hover:none){
+ .card{transform:none!important}
+ .card img,.card .meta{transform:none}
+}
 </style></head><body>
 <div id="progress"></div>
 <header><div class="brand"><div class="mono">JR</div><div><b>ROBLEDO ARQUITECTOS</b><small>CIUDAD VICTORIA · TAMAULIPAS</small></div></div>
 <nav><a href="#medido">Medido</a><a href="#metodo">Método</a><a href="#proyectos">Proyectos</a><a href="#historia">Historia</a><a href="#despacho">El despacho</a><a href="#contacto">Contacto</a></nav></header>
 
-<div class="hero" data-sec="01 Statement"><div class="wrap">
-<div class="tag"><span class="num">01</span><span class="nm">Statement</span></div>
+<div class="hero" data-sec="Statement"><div class="wrap">
+<div class="tag"><span class="num">—</span><span class="nm">Statement</span></div>
 <h1>Robledo<br>Arquitectos</h1>
 <p class="manifesto">«Arquitectura para quienes saben lo que vale hacer las cosas bien.»</p>
 <p class="tagline">30 años · 1996–2026 · Proyecto y/o construcción</p>
 <a class="btn solid" href="#medido">Los números</a><a class="btn ghost" href="#proyectos">Ver proyectos</a>
 </div></div>
 
-<section id="medido" data-sec="02 Medido"><div class="wrap">
-<div class="tag"><span class="num">02</span><span class="nm">Medido</span></div>
+<section id="medido" data-sec="01 Medido"><div class="wrap">
+<div class="tag"><span class="num">01</span><span class="nm">Medido</span></div>
 <h2>Tres décadas, en números</h2>
 <div class="nums"><div><b>30</b><span>Años · desde 1996</span></div><div><b>258</b><span>Proyectos listados</span></div><div><b id="ncat">–</b><span>Tipologías</span></div><div><b>117</b><span>Con galería fotográfica</span></div></div>
 <div id="bars" style="margin-top:36px"></div>
 <p style="color:var(--mut)">Suma de todos los proyectos listados en este sitio tras la revisión de diciembre de 2026: 117 con galería fotográfica y 141 proyectos en el apéndice (portafolio 1994–2021 y proyectos recientes).</p>
 </div></section>
 
-<section class="light" id="metodo" data-sec="03 Método"><div class="wrap">
-<div class="tag"><span class="num">03</span><span class="nm">Método</span></div>
+<section class="light" id="metodo" data-sec="02 Método"><div class="wrap">
+<div class="tag"><span class="num">02</span><span class="nm">Método</span></div>
 <h2>Cómo diseñamos</h2>
 <div class="cols"><div><h3>Cuatro prioridades</h3>
 <div class="prio"><div class="n">1</div><div><b>Funcionalidad</b><br>El programa manda: cada espacio responde a un uso real.</div></div>
@@ -123,15 +131,15 @@ footer a{color:#fff}
 <p>Orientación, clima, topografía y normativa antes que la forma. Cada proyecto nace de su lugar.</p></div></div>
 </div></section>
 
-<section id="proyectos" data-sec="06 Proyectos"><div class="wrap">
-<div class="tag"><span class="num">06</span><span class="nm">Proyectos</span></div>
+<section id="proyectos" data-sec="03 Proyectos"><div class="wrap">
+<div class="tag"><span class="num">03</span><span class="nm">Proyectos</span></div>
 <h2>Proyectos</h2>
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
 </div></section>
 
-<section data-sec="08 Proceso"><div class="wrap">
-<div class="tag"><span class="num">08</span><span class="nm">Proceso</span></div>
+<section data-sec="04 Proceso"><div class="wrap">
+<div class="tag"><span class="num">04</span><span class="nm">Proceso</span></div>
 <h2>El anteproyecto, en 5 decisiones</h2>
 <div class="step"><div class="n">1</div><div><h3>Programa</h3>Qué se necesita, para quién y con qué superficie.</div></div>
 <div class="step"><div class="n">2</div><div><h3>Sitio</h3>Orientación, clima, topografía, normativa y contexto.</div></div>
@@ -140,8 +148,8 @@ footer a{color:#fff}
 <div class="step"><div class="n">5</div><div><h3>Firma de conformidad</h3>Lo proyectado, acordado por escrito antes de construir.</div></div>
 </div></section>
 
-<section class="light" id="historia" data-sec="09 Historia"><div class="wrap">
-<div class="tag"><span class="num">09</span><span class="nm">Historia</span></div>
+<section class="light" id="historia" data-sec="05 Historia"><div class="wrap">
+<div class="tag"><span class="num">05</span><span class="nm">Historia</span></div>
 <div class="big30">30</div><h2>30 años — Nuestra historia</h2>
 <div class="tl"><b>1996</b><div>El Arq. Javier Robledo Molina egresa del Tecnológico de Monterrey, Campus Monterrey, y comienza a ejercer.</div></div>
 <div class="tl"><b>2001</b><div>Práctica independiente y docencia en la ULSA La Salle Victoria, que continúa hasta hoy.</div></div>
@@ -150,8 +158,8 @@ footer a{color:#fff}
 <p style="text-align:center;font-size:1.3rem;margin-top:36px">Treinta años después, la misma pasión sigue viva.</p>
 </div></section>
 
-<section id="despacho" data-sec="10 El despacho"><div class="wrap">
-<div class="tag"><span class="num">10</span><span class="nm">El despacho</span></div>
+<section id="despacho" data-sec="06 El despacho"><div class="wrap">
+<div class="tag"><span class="num">06</span><span class="nm">El despacho</span></div>
 <h2>Padre e hijo</h2>
 <div class="cols">
 <div><h3>Arq. Javier Robledo Molina</h3><p>Fundador. Arquitecto desde 1996, independiente desde 2001. Docente de arquitectura en la ULSA La Salle Victoria desde 2001.</p></div>
@@ -159,8 +167,8 @@ footer a{color:#fff}
 <div><h3>Proyecto y/o construcción</h3><p>Anteproyecto, proyecto ejecutivo, construcción, remodelación y ampliación. Atención directa de los arquitectos, del primer croquis a la entrega.</p></div>
 </div></div></section>
 
-<section id="contacto" data-sec="11 Contacto"><div class="wrap">
-<div class="tag"><span class="num">11</span><span class="nm">Contacto</span></div>
+<section id="contacto" data-sec="07 Contacto"><div class="wrap">
+<div class="tag"><span class="num">07</span><span class="nm">Contacto</span></div>
 <h2>Contacto</h2>
 <div class="contact">
 <a href="tel:+528343506472"><small>Teléfono / WhatsApp</small><span class="v">834 350 6472</span></a>
